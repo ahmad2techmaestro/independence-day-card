@@ -6,6 +6,10 @@
   padding-top: max(28px, var(--safe-top));
 }
 
+/* ================================
+   PROFILE PHOTO
+================================ */
+
 .profile-photo-stage {
   position: relative;
   width: clamp(160px, 40vw, 180px);
@@ -16,9 +20,6 @@
   margin-top: 10px;
 }
 
-/* Soft tricolor glow seated directly behind the photo — the "focal
-   point" lighting called for in the brief, kept tight and subtle
-   rather than a big generic gradient wash. */
 .profile-photo-stage__ambient {
   position: absolute;
   inset: -34px;
@@ -49,7 +50,12 @@
   height: 100%;
   border-radius: 50%;
   padding: 4px;
-  background: linear-gradient(135deg, var(--saffron) 0%, var(--gold) 45%, var(--india-green) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--saffron) 0%,
+    var(--gold) 45%,
+    var(--india-green) 100%
+  );
 }
 
 .profile-photo {
@@ -61,21 +67,20 @@
   background: var(--bg-panel);
 }
 
-/* The source headshot has a light studio background; left untreated it
-   reads as a flat white disc against the dark card. This gently darkens
-   toward the rim so the photo feels seated in the card rather than
-   pasted on top of it — the subject stays fully lit and untouched. */
 .profile-photo-ring::after {
   content: "";
   position: absolute;
   inset: 7px;
   border-radius: 50%;
-  background: radial-gradient(circle, transparent 42%, rgba(5, 7, 12, 0.28) 72%, rgba(5, 7, 12, 0.88) 100%);
+  background: radial-gradient(
+    circle,
+    transparent 42%,
+    rgba(5, 7, 12, 0.28) 72%,
+    rgba(5, 7, 12, 0.88) 100%
+  );
   pointer-events: none;
 }
 
-/* The flag reads as a small pinned badge on the photo rather than a
-   separate stacked block — keeps the photo the undisputed focal point. */
 .profile-photo-stage__flag {
   position: absolute;
   top: -8px;
@@ -88,6 +93,10 @@
   width: 52px;
 }
 
+/* ================================
+   IDENTITY
+================================ */
+
 .profile-identity {
   margin-top: 22px;
   display: flex;
@@ -95,37 +104,91 @@
   align-items: center;
   gap: 8px;
   padding: 0 16px;
+  max-width: 100%;
 }
+
+/* ================================
+   INDEPENDENCE DAY GREETING
+================================ */
+
+.profile-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1px;
+}
+
+.profile-greeting__line {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 154, 61, 0.85)
+  );
+}
+
+.profile-greeting__line:last-child {
+  background: linear-gradient(
+    90deg,
+    rgba(28, 158, 92, 0.85),
+    transparent
+  );
+}
+
+.profile-greeting__text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  text-shadow: 0 0 20px rgba(217, 184, 114, 0.18);
+}
+
+/* ================================
+   DATE EYEBROW
+================================ */
 
 .profile-eyebrow {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--saffron-soft);
-  opacity: 0.85;
+  color: var(--text-secondary);
+  opacity: 0.78;
 }
+
+/* ================================
+   NAME
+================================ */
 
 .profile-name {
   position: relative;
-  margin: 4px 0 0;
+  margin: 3px 0 0;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(30px, 8vw, 40px);
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.015em;
   color: var(--ivory);
-  text-shadow: 0 2px 24px rgba(255, 154, 61, 0.18);
+  text-shadow:
+    0 2px 24px rgba(255, 154, 61, 0.18),
+    0 0 50px rgba(255, 255, 255, 0.04);
 }
 
-/* A single, tasteful light sweep across the name on load — the kind of
-   quiet flourish that reads as "expensive" without repeating or looping. */
 .profile-name::after {
   content: attr(data-name);
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.9) 50%, transparent 65%);
+  background: linear-gradient(
+    100deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.9) 50%,
+    transparent 65%
+  );
   background-size: 250% 100%;
   background-position: -120% 0;
   -webkit-background-clip: text;
@@ -140,42 +203,59 @@
     background-position: -120% 0;
     opacity: 0;
   }
+
   12% {
     opacity: 1;
   }
+
   55% {
     opacity: 1;
   }
+
   100% {
     background-position: 120% 0;
     opacity: 0;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .profile-name::after {
-    display: none;
-  }
+/* ================================
+   PRIMARY DESIGNATION
+================================ */
+
+.profile-title {
+  margin: -1px 0 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  text-shadow: 0 0 24px rgba(217, 184, 114, 0.16);
 }
+
+/* ================================
+   SECONDARY ROLE
+================================ */
 
 .profile-role-row {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 .profile-role-title {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--text-secondary);
   letter-spacing: 0.01em;
 }
 
 .profile-stack-chip {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
   padding: 3px 10px;
@@ -183,4 +263,75 @@
   color: var(--gold-bright);
   border: 1px solid rgba(217, 184, 114, 0.35);
   background: rgba(217, 184, 114, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 480px) {
+  .profile-photo-stage {
+    width: clamp(150px, 42vw, 174px);
+    height: clamp(150px, 42vw, 174px);
+  }
+
+  .profile-photo-stage__flag {
+    right: -8px;
+  }
+
+  .profile-photo-stage__flag .flag-svg {
+    width: 46px;
+  }
+
+  .profile-identity {
+    margin-top: 20px;
+  }
+
+  .profile-greeting {
+    gap: 7px;
+  }
+
+  .profile-greeting__line {
+    width: 20px;
+  }
+
+  .profile-greeting__text {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .profile-eyebrow {
+    font-size: 9px;
+  }
+
+  .profile-name {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .profile-title {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+
+  .profile-role-row {
+    gap: 8px;
+  }
+
+  .profile-role-title {
+    font-size: 13px;
+  }
+
+  .profile-stack-chip {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-name::after {
+    display: none;
+  }
 }

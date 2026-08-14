@@ -182,3 +182,165 @@
 .card-footer__tricolor i:nth-child(3) {
   background: var(--india-green);
 }
+
+
+/* =========================================
+   PREMIUM CINEMATIC CARD UPGRADE
+   ========================================= */
+
+.app-shell {
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+/* Rich cinematic atmosphere behind the card */
+.card-stage::before {
+  content: "";
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 154, 61, 0.075) 0%,
+      rgba(245, 242, 234, 0.025) 35%,
+      rgba(28, 158, 92, 0.055) 62%,
+      transparent 74%
+    );
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Premium card surface */
+@media (min-width: 620px) {
+  .card-frame {
+    overflow: hidden;
+    border-color: rgba(217, 184, 114, 0.18);
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.075),
+        rgba(255, 255, 255, 0.035) 45%,
+        rgba(5, 7, 12, 0.42)
+      );
+    box-shadow:
+      0 30px 90px -25px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(217, 184, 114, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+
+  /* Fine metallic light running along the top edge */
+  .card-frame::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 154, 61, 0.7),
+      rgba(245, 242, 234, 0.75),
+      rgba(28, 158, 92, 0.7),
+      transparent
+    );
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  /* Very subtle inner atmospheric glow */
+  .card-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(
+        500px circle at 50% 0%,
+        rgba(255, 154, 61, 0.055),
+        transparent 55%
+      );
+    pointer-events: none;
+  }
+}
+
+/* Cleaner section rhythm */
+.card-section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Premium divider */
+.card-section--divider {
+  opacity: 0.9;
+}
+
+.divider-label {
+  transition: color 0.3s ease;
+}
+
+.card-section--divider:hover .divider-label {
+  color: var(--gold-bright);
+}
+
+/* Footer refinement */
+.card-footer {
+  position: relative;
+  z-index: 1;
+  opacity: 0.8;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.card-footer:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* Tricolor footer dots get a tiny premium glow */
+.card-footer__tricolor i {
+  box-shadow: 0 0 8px currentColor;
+}
+
+.card-footer__tricolor i:nth-child(1) {
+  color: var(--saffron);
+}
+
+.card-footer__tricolor i:nth-child(2) {
+  color: var(--ivory);
+}
+
+.card-footer__tricolor i:nth-child(3) {
+  color: var(--india-green);
+}
+
+/* Better mobile edge treatment */
+@media (max-width: 619px) {
+  .card-stage {
+    overflow: clip;
+  }
+
+  .card-frame {
+    min-width: 0;
+  }
+}
+
+/* Desktop card hover should feel alive, not exaggerated */
+@media (hover: hover) and (pointer: fine) {
+  .card-frame {
+    transition:
+      box-shadow 0.45s ease,
+      border-color 0.45s ease;
+  }
+
+  .card-frame:hover {
+    border-color: rgba(217, 184, 114, 0.28);
+  }
+}

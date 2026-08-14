@@ -14,27 +14,52 @@ import "./Background.css";
  * cursor movement never triggers a re-render.
  */
 export default function Background() {
-  const saffronParallax = usePointerParallax({ strengthX: 26, strengthY: 26 });
-  const greenParallax = usePointerParallax({ strengthX: -20, strengthY: -20 });
+  const saffronParallax = usePointerParallax({
+    strengthX: 26,
+    strengthY: 26,
+  });
+
+  const greenParallax = usePointerParallax({
+    strengthX: -20,
+    strengthY: -20,
+  });
 
   return (
     <div className="bg-root" aria-hidden="true">
       <div ref={saffronParallax} className="bg-glow-parallax">
         <motion.div
           className="bg-glow bg-glow--saffron"
-          animate={{ opacity: [0.5, 0.85, 0.5], scale: [1, 1.08, 1] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          animate={{
+            opacity: [0.5, 0.85, 0.5],
+            scale: [1, 1.08, 1],
+          }}
+          transition={{
+            duration: 9,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
         />
       </div>
+
       <div ref={greenParallax} className="bg-glow-parallax">
         <motion.div
           className="bg-glow bg-glow--green"
-          animate={{ opacity: [0.4, 0.7, 0.4], scale: [1, 1.1, 1] }}
-          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+          animate={{
+            opacity: [0.4, 0.7, 0.4],
+            scale: [1, 1.1, 1],
+          }}
+          transition={{
+            duration: 11,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1.2,
+          }}
         />
       </div>
+
       <div className="bg-vignette" />
       <div className="bg-grain" />
+
       <Particles />
     </div>
   );
