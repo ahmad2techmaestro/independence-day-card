@@ -1,0 +1,184 @@
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.composition {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+}
+
+.card-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 0 128px;
+}
+
+.card-entrance {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.card-frame {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-frame__spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: var(--spot-active, 0);
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.06),
+    transparent 60%
+  );
+}
+
+/* On larger viewports, present the phone-proportioned card centered
+   with its own frosted frame, a premium border glow, and the tilt +
+   spotlight interaction so the "digital business card" feel survives
+   on desktop too — without simply stretching the mobile layout. */
+@media (min-width: 620px) {
+  .card-stage {
+    align-items: center;
+    padding: 48px 24px 140px;
+    perspective: 1400px;
+  }
+
+  .card-frame {
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    border-radius: 36px;
+    box-shadow: var(--shadow-ambient), 0 0 0 1px rgba(217, 184, 114, 0.08);
+    padding: 8px 32px 32px;
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    transition: box-shadow 0.4s ease;
+  }
+
+  .card-frame:hover {
+    box-shadow: var(--shadow-ambient), 0 0 0 1px rgba(217, 184, 114, 0.24), 0 0 46px -10px rgba(255, 154, 61, 0.25);
+  }
+}
+
+/* Wide desktop: a genuine two-column composition instead of a stretched
+   mobile card — an editorial panel beside the (still phone-proportioned) card.
+   Top-aligned rather than vertically centered: this content is regularly
+   taller than common laptop viewports, and centering overflowing content
+   splits the excess symmetrically above *and* below — which silently pushes
+   the card's bottom behind the fixed action bar regardless of how much
+   padding is applied to the child. Top alignment plus a real trailing
+   padding-bottom on the container (unaffected by any centering math) gives
+   guaranteed clearance at any content height or viewport height, the same
+   way the single-column mobile/tablet layout already handles it correctly. */
+@media (min-width: 1024px) {
+  .composition {
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4vw;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 40px 100px;
+  }
+
+  .brand-panel {
+    display: flex;
+  }
+
+  .card-stage {
+    flex: 0 0 auto;
+    width: min(440px, 100%);
+    padding: 0;
+  }
+}
+
+.card-section {
+  margin-top: 26px;
+}
+
+.card-section--last {
+  margin-bottom: 6px;
+}
+
+.card-section--divider {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+}
+
+.divider-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.section-label {
+  margin: 0 0 12px 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.card-footer {
+  margin-top: 30px;
+  padding-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+.card-footer__tricolor {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.card-footer__tricolor i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: block;
+}
+.card-footer__tricolor i:nth-child(1) {
+  background: var(--saffron);
+}
+.card-footer__tricolor i:nth-child(2) {
+  background: var(--ivory);
+}
+.card-footer__tricolor i:nth-child(3) {
+  background: var(--india-green);
+}

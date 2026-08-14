@@ -1,0 +1,46 @@
+.social-links {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.social-tile {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
+}
+
+.social-tile:hover,
+.social-tile:focus-visible {
+  color: var(--ivory);
+}
+
+.social-tile--linkedin:hover {
+  color: #4fa8e0;
+}
+.social-tile--github:hover {
+  color: #f2f2f2;
+}
+.social-tile--instagram:hover {
+  color: #e598c0;
+}
+.social-tile--x:hover {
+  color: #f2f2f2;
+}
+.social-tile--whatsapp:hover {
+  color: var(--india-green-soft);
+}
+
+@media (max-width: 340px) {
+  .social-links {
+    gap: 7px;
+  }
+  .social-tile {
+    font-size: 16px;
+  }
+}

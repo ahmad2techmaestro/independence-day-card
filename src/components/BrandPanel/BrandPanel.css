@@ -1,0 +1,72 @@
+.brand-panel {
+  position: relative;
+  display: none; /* shown only in the wide desktop composition, see App.css */
+  flex-direction: column;
+  justify-content: center;
+  max-width: 440px;
+  padding: 0 40px;
+}
+
+.brand-panel__chakra {
+  position: absolute;
+  top: 50%;
+  left: 40px;
+  transform: translateY(-50%);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.brand-panel__eyebrow {
+  position: relative;
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--saffron-soft);
+}
+
+.brand-panel__heading {
+  position: relative;
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  background: linear-gradient(120deg, var(--saffron) 0%, var(--gold-bright) 45%, var(--india-green-soft) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-panel__tagline {
+  position: relative;
+  margin: 0;
+  max-width: 360px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.brand-panel__rule {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  margin-top: 32px;
+}
+
+.brand-panel__rule span {
+  width: 34px;
+  height: 3px;
+  border-radius: 2px;
+}
+.brand-panel__rule span:nth-child(1) {
+  background: var(--saffron);
+}
+.brand-panel__rule span:nth-child(2) {
+  background: var(--ivory);
+}
+.brand-panel__rule span:nth-child(3) {
+  background: var(--india-green);
+}

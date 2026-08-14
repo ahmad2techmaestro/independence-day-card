@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="31" fill="#0a0e17"/>
+  <path d="M32 3a29 29 0 0 1 29 29H3A29 29 0 0 1 32 3Z" fill="#FF9933"/>
+  <path d="M3 32h58a29 29 0 0 1-58 0Z" fill="#138808"/>
+  <circle cx="32" cy="32" r="8.4" fill="#F5F2EA"/>
+  <circle cx="32" cy="32" r="7" fill="none" stroke="#16376e" stroke-width="0.7"/>
+  <circle cx="32" cy="32" r="1.6" fill="#16376e"/>
+  <g stroke="#16376e" stroke-width="0.6">
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(0 32 32)"/>
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(30 32 32)"/>
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(60 32 32)"/>
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(90 32 32)"/>
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(120 32 32)"/>
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(150 32 32)"/>
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(180 32 32)"/>
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(210 32 32)"/>
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(240 32 32)"/>
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(270 32 32)"/>
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(300 32 32)"/>
+    <line x1="32" y1="32" x2="32" y2="25.5" transform="rotate(330 32 32)"/>
+  </g>
+</svg>

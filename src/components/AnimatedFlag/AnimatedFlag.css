@@ -1,0 +1,21 @@
+.flag-wrap {
+  display: inline-flex;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+}
+
+.flag-pole-shadow {
+  transform-origin: 4px 36px;
+}
+
+.flag-svg {
+  width: 72px;
+  height: auto;
+  overflow: visible;
+  border-radius: 3px;
+}
+
+@media (min-width: 480px) {
+  .flag-svg {
+    width: 84px;
+  }
+}
